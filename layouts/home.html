@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "blog" }}
+<section class="banner">
+  <svg class="shadow" viewBox="0 0 1000 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <polygon points="640,210 740,110 1000,350 1000,400 902,400" fill="var(--accent)"/>
+    <rect x="640" y="110" width="100" height="100" fill="var(--ink)"/>
+  </svg>
+  <div class="banner-text">
+    <h1>{{ site.Params.author }}</h1>
+    <p class="lead">{{ site.Params.tagline }}</p>
+    <p class="actions">
+      <a class="btn" href="{{ (site.GetPage "/blog").RelPermalink }}">Lire le blog</a>
+      <a class="btn ghost" href="{{ (site.GetPage "/projets").RelPermalink }}">Voir les projets</a>
+    </p>
+  </div>
+</section>
+
+<div class="page">
+  {{ with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+
+  <section class="sec">
+    <div class="sec-head"><h2>Derniers articles</h2><a href="{{ (site.GetPage "/blog").RelPermalink }}">Tout le blog →</a></div>
+    <div class="grid">{{ range first (site.Params.homePosts | default 4) $posts }}{{ partial "post-card.html" . }}{{ end }}</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Par thème</h2></div>
+    {{ partial "theme-cards.html" . }}
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Projets</h2><a href="{{ (site.GetPage "/projets").RelPermalink }}">Tous les projets →</a></div>
+    {{ partial "project-cards.html" (first 3 ((where site.RegularPages "Section" "projets").ByWeight)) }}
+  </section>
+</div>
+{{ end }}

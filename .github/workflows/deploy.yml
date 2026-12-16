@@ -1,0 +1,69 @@
+# Construit le site avec Hugo et le publie sur GitHub Pages
+# à chaque push sur la branche main.
+#
+# Sécurité : chaque action est figée sur un commit précis (le long hash),
+# pour qu'un tag modifié en amont ne puisse pas injecter de code.
+# Dependabot (.github/dependabot.yml) propose les mises à jour chaque semaine.
+name: Déployer le site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # bouton "Run workflow" pour relancer à la main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: "0.172.1"
+  PAGEFIND_VERSION: "1.6.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installer Hugo
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true
+
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Construire
+        env:
+          TZ: Europe/Paris
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: hugo --gc --minify --baseURL "$BASE_URL/"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Construire l'index de recherche (Pagefind)
+        run: npx --yes "pagefind@${PAGEFIND_VERSION}" --site public
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

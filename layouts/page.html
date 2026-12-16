@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ $toc := and (ne .Params.toc false) (gt (len .Fragments.Headings) 0) (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") }}
+<div class="doc{{ if $toc }} has-toc{{ end }}">
+  <article class="page" data-pagefind-body>
+    {{ partial "breadcrumb.html" . }}
+    <header class="post-head">
+      <h1 class="title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ if eq .Section "blog" }}
+      <p class="meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        · {{ .ReadingTime }} min de lecture
+        {{ if ne .Lastmod .Date }}· mis à jour le {{ .Lastmod | time.Format ":date_medium" }}{{ end }}
+      </p>
+      {{ end }}
+      {{ with .Params.stack }}<p class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
+      {{ with .Params.lien }}<p><a class="btn" href="{{ . }}">Voir le projet →</a></p>{{ end }}
+    </header>
+
+    <div class="prose">{{ .Content }}</div>
+
+    {{ with .GetTerms "tags" }}<p class="tags end-tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a>{{ end }}</p>{{ end }}
+
+    {{ if eq .Section "blog" }}
+    <nav class="prevnext">
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><small>Article précédent</small>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}"><small>Article suivant</small>{{ .Title }}</a>{{ end }}
+    </nav>
+    {{ end }}
+  </article>
+
+  {{ if $toc }}
+  <aside class="toc" aria-label="Sur cette page">
+    <p class="toc-title">Sur cette page</p>
+    {{ .TableOfContents }}
+  </aside>
+  {{ end }}
+</div>
+{{ end }}

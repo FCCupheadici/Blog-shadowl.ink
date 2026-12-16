@@ -1,0 +1,13 @@
+{{- $p := . -}}
+<article class="pcard">
+  {{ with $p.Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+  <div class="pcard-body">
+    <p class="meta">
+      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_medium" }}</time>
+      {{ with $p.GetTerms "categories" }}{{ with index . 0 }}· <span class="cat">{{ .LinkTitle }}</span>{{ end }}{{ end }}
+    </p>
+    <h3><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    <p class="excerpt">{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 140 }}{{ end }}</p>
+    {{ with $p.GetTerms "tags" }}<p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a>{{ end }}</p>{{ end }}
+  </div>
+</article>

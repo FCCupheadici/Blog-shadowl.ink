@@ -1,0 +1,9 @@
+<div class="grid">
+  {{ range site.Taxonomies.categories.ByCount }}
+  <a class="card theme-card" href="{{ .Page.RelPermalink }}">
+    <span class="count"><b>{{ .Count }}</b> article{{ if gt .Count 1 }}s{{ end }}</span>
+    <h3>{{ .Page.LinkTitle }}</h3>
+    <p>{{ .Page.Description }}</p>
+  </a>
+  {{ end }}
+</div>

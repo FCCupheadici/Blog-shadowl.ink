@@ -1,0 +1,20 @@
+<header class="top">
+  <button class="iconbtn menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="sidebar">{{ partial "icon.html" "menu" }}</button>
+  <a class="logo" href="{{ site.Home.RelPermalink }}">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><polygon points="8,20 16,12 30,26 30,32 26,32" fill="var(--accent)"/><rect x="4" y="8" width="12" height="12" fill="currentColor"/></svg>
+    {{ site.Title }}
+  </a>
+  <button class="search-btn" id="search-btn" type="button">
+    {{ partial "icon.html" "search" }}<span>Rechercher</span><kbd>Ctrl K</kbd>
+  </button>
+  <div class="top-end">
+    {{ range site.Params.social }}<a class="iconbtn" href="{{ .url | relURL }}" aria-label="{{ .name }}" title="{{ .name }}">{{ partial "icon.html" .icon }}</a>{{ end }}
+    <label class="theme"><span class="sr">Thème</span>
+      <select id="theme-select">
+        <option value="auto">Auto</option>
+        <option value="dark">Sombre</option>
+        <option value="light">Clair</option>
+      </select>
+    </label>
+  </div>
+</header>

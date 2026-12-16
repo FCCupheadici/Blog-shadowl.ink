@@ -1,0 +1,12 @@
+{{- $p := . -}}
+{{ if gt $p.TotalPages 1 }}
+<nav class="pagination" aria-label="Pagination">
+  {{ with $p.Prev }}<a href="{{ .URL }}">← Précédent</a>{{ end }}
+  {{ range $p.Pagers }}
+    {{ if or (eq .PageNumber 1) (eq .PageNumber $p.TotalPages) (le (math.Abs (sub .PageNumber $p.PageNumber)) 2) }}
+      <a href="{{ .URL }}"{{ if eq .PageNumber $p.PageNumber }} aria-current="page"{{ end }}>{{ .PageNumber }}</a>
+    {{ else if eq (math.Abs (sub .PageNumber $p.PageNumber)) 3 }}<span>…</span>{{ end }}
+  {{ end }}
+  {{ with $p.Next }}<a href="{{ .URL }}">Suivant →</a>{{ end }}
+</nav>
+{{ end }}

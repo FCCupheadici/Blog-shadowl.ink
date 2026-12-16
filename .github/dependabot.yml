@@ -1,0 +1,11 @@
+# Dependabot vérifie chaque semaine si les actions du workflow ont une nouvelle version
+# et ouvre une pull request avec le nouveau hash. Relis-la, puis fusionne-la.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]

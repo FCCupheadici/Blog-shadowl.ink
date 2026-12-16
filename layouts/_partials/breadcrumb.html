@@ -1,0 +1,5 @@
+<nav class="crumbs" aria-label="Fil d'Ariane">
+  <a href="{{ site.Home.RelPermalink }}">Accueil</a>
+  {{ range .Ancestors.Reverse }}{{ if not .IsHome }}<span>›</span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+  {{ if eq .Section "blog" }}{{ with .GetTerms "categories" }}{{ with index . 0 }}<span>›</span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}{{ end }}
+</nav>

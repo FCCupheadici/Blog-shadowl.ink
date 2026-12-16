@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ $pager := .Paginate .RegularPages }}
+<div class="page">
+  {{ partial "breadcrumb.html" . }}
+  <header class="list-head">
+    <div>
+      <h1 class="title">{{ .Title }}</h1>
+      {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    </div>
+    <dl class="stats">
+      <div><dt>articles</dt><dd>{{ len .RegularPages }}</dd></div>
+      {{ with index .RegularPages 0 }}<div><dt>dernier article</dt><dd>{{ .Date | time.Format "Jan 2006" }}</dd></div>{{ end }}
+    </dl>
+  </header>
+
+  {{ if eq $pager.PageNumber 1 }}
+    {{ with index .RegularPages 0 }}
+    <article class="featured">
+      <p class="kicker">À la une</p>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> · {{ .ReadingTime }} min de lecture</p>
+      <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 220 }}{{ end }}</p>
+      <a class="btn" href="{{ .RelPermalink }}">Lire l'article →</a>
+    </article>
+    {{ end }}
+    <section class="sec">
+      <div class="sec-head"><h2>Par où entrer</h2></div>
+      {{ partial "theme-cards.html" . }}
+    </section>
+  {{ end }}
+
+  <section class="sec">
+    <div class="sec-head"><h2>Tous les articles</h2></div>
+    <div class="grid">{{ range $pager.Pages }}{{ partial "post-card.html" . }}{{ end }}</div>
+    {{ partial "pager.html" $pager }}
+  </section>
+</div>
+{{ end }}

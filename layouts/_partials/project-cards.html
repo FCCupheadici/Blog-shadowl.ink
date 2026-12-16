@@ -1,0 +1,9 @@
+<div class="grid">
+  {{ range . }}
+  <a class="card" href="{{ .RelPermalink }}">
+    <h3>{{ .Title }}</h3>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}</p>
+    {{ with .Params.stack }}<span class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</span>{{ end }}
+  </a>
+  {{ end }}
+</div>

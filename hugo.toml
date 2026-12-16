@@ -1,0 +1,64 @@
+# ============================================================
+#  Configuration du site — c'est ici que tu personnalises tout
+# ============================================================
+
+baseURL = "https://shadowl.ink/"
+locale = "fr-FR"
+defaultContentLanguage = "fr"
+title = "shadowl.ink"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 9
+
+[taxonomies]
+  tag = "tags"
+  categorie = "categories"   # les "thèmes" du blog (menu de gauche, cartes)
+
+[markup.goldmark.renderer]
+  unsafe = true   # autorise le HTML brut dans le Markdown
+
+[markup.highlight]
+  style = "github-dark"
+  noClasses = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+# ---------- Tes infos ----------
+[params]
+  author = "Shadow Link"
+  description = "Blog, projets et notes de homelab."
+  tagline = "J'écris sur ce que je construis : homelab, auto-hébergement et petits projets + portefolio"
+  accent = "#ff4a1c"      # couleur d'accent
+  homePosts = 3           # articles affichés sur l'accueil
+
+  # La description de chaque thème se règle dans content/categories/<theme>/_index.md
+
+  # Liens de l'en-tête. icon : github, rss, linkedin, mastodon ou link
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/ton-pseudo"
+    icon = "github"
+  [[params.social]]
+    name = "Mastodon"
+    url = "https://mastodon.social/@ton-pseudo"
+    icon = "mastodon"
+  [[params.social]]
+    name = "RSS"
+    url = "/index.xml"
+    icon = "rss"
+
+# ---------- Menu de gauche ----------
+# Les groupes "Blog" (par thème) et "Projets" se remplissent tout seuls.
+# Ici, les liens du groupe "Le site".
+[menus]
+  [[menus.site]]
+    name = "À propos"
+    pageRef = "/a-propos"
+    weight = 1
+  [[menus.site]]
+    name = "Tous les tags"
+    pageRef = "/tags"
+    weight = 2

@@ -1,0 +1,33 @@
+{{- $cur := . -}}
+<nav class="sidebar" id="sidebar" aria-label="Navigation">
+  <a class="side-link{{ if .IsHome }} on{{ end }}" href="{{ site.Home.RelPermalink }}">Accueil</a>
+
+  {{ with site.GetPage "/blog" }}
+  <details class="group" open>
+    <summary>Blog</summary>
+    <a class="side-link{{ if eq $cur.RelPermalink .RelPermalink }} on{{ end }}" href="{{ .RelPermalink }}">Tous les articles <small>{{ len .RegularPages }}</small></a>
+    {{ range site.Taxonomies.categories.ByCount }}
+      {{ $open := false }}{{ range .Pages }}{{ if eq .RelPermalink $cur.RelPermalink }}{{ $open = true }}{{ end }}{{ end }}
+      {{ if eq .Page.RelPermalink $cur.RelPermalink }}{{ $open = true }}{{ end }}
+      <details class="sub"{{ if $open }} open{{ end }}>
+        <summary>{{ .Page.LinkTitle }} <small>{{ .Count }}</small></summary>
+        {{ range first 8 .Pages }}<a class="side-link{{ if eq .RelPermalink $cur.RelPermalink }} on{{ end }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+        {{ if gt .Count 8 }}<a class="side-link more" href="{{ .Page.RelPermalink }}">Voir tout →</a>{{ end }}
+      </details>
+    {{ end }}
+  </details>
+  {{ end }}
+
+  {{ with site.GetPage "/projets" }}
+  <details class="group" open>
+    <summary>Projets</summary>
+    {{ range .Pages.ByWeight }}<a class="side-link{{ if eq .RelPermalink $cur.RelPermalink }} on{{ end }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  </details>
+  {{ end }}
+
+  <details class="group" open>
+    <summary>Le site</summary>
+    {{ range site.Menus.site }}<a class="side-link{{ if eq .URL $cur.RelPermalink }} on{{ end }}" href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+  </details>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
