@@ -2,7 +2,7 @@
 #  Configuration du site — c'est ici que tu personnalises tout
 # ============================================================
 
-baseURL = "https://shadowl.ink/"
+baseURL = "https://blog.shadowl.ink/"
 locale = "fr-FR"
 defaultContentLanguage = "fr"
 title = "shadowl.ink"
