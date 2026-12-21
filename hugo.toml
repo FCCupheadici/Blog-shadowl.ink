@@ -39,7 +39,7 @@ enableRobotsTXT = true
   # Liens de l'en-tête. icon : github, rss, linkedin, mastodon ou link
   [[params.social]]
     name = "GitHub"
-    url = "https://github.com/ton-pseudo"
+    url = "https://github.com/FCCupheadici"
     icon = "github"
   [[params.social]]
     name = "Mastodon"
